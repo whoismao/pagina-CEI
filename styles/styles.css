@@ -69,7 +69,7 @@ body {
   height: 52px;
   width: auto;
   display: block;
-  filter: invert(1); /* Logo negro → blanco sobre header oscuro */
+  filter: invert(1);
 }
 
 .titulo {
@@ -262,8 +262,12 @@ body {
   box-shadow: var(--sombra);
   border: 1px solid var(--cei-borde);
 }
+
+/* Encabezado con botones de navegación */
 .calendario-header {
-  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   font-weight: 800;
   color: var(--cei-negro);
   margin-bottom: .75rem;
@@ -272,6 +276,23 @@ body {
   border-bottom: 2px solid var(--cei-negro);
   padding-bottom: .4rem;
 }
+
+.calendario-nav-btn {
+  background: none;
+  border: none;
+  color: var(--cei-negro);
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0 .5rem;
+  transition: color var(--transicion);
+}
+.calendario-nav-btn:hover { color: var(--cei-gris-medio); }
+.calendario-nav-btn:focus-visible {
+  outline: 2px solid var(--cei-negro);
+  border-radius: 4px;
+}
+
 .dias-semana,
 .dias-grid {
   display: grid;
@@ -294,6 +315,7 @@ body {
   font-size: .8rem;
   border-radius: 50%;
   font-weight: 600;
+  position: relative;
 }
 .dia-numero {
   background: var(--cei-gris-claro);
@@ -306,20 +328,74 @@ body {
   box-shadow: 0 0 0 2px var(--cei-negro);
 }
 
+/* Días con evento */
+.dia-numero.evento {
+  background: var(--cei-negro);
+  color: var(--cei-blanco);
+  cursor: pointer;
+}
+.dia-numero.evento::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  background: var(--cei-blanco);
+  border-radius: 50%;
+}
+.dia-numero.hoy.evento {
+  box-shadow: 0 0 0 2px var(--cei-blanco), 0 0 0 4px var(--cei-negro);
+}
+
+/* Tooltip del evento */
+.tooltip-evento {
+  visibility: hidden;
+  opacity: 0;
+  width: max-content;
+  max-width: 150px;
+  background-color: var(--cei-negro-profundo);
+  color: var(--cei-blanco);
+  text-align: center;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  position: absolute;
+  z-index: 10;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: opacity 0.2s, visibility 0.2s;
+  box-shadow: var(--sombra);
+}
+.tooltip-evento::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: var(--cei-negro-profundo) transparent transparent transparent;
+}
+.dia-numero.evento:hover .tooltip-evento,
+.dia-numero.evento:active .tooltip-evento {
+  visibility: visible;
+  opacity: 1;
+}
+
 /* ===== PÁGINAS DE MATERIA ===== */
 .materia-secciones {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
-
 .seccion-materia {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 150px;
 }
-
 .recursos-lista {
   display: flex;
   justify-content: center;
@@ -354,7 +430,7 @@ body {
   outline: none;
 }
 
-/* ===== HOMENAJE (Prof. Augusto Cárdenas) ===== */
+/* ===== HOMENAJE ===== */
 .homenaje {
   background: var(--cei-blanco);
   border-left: 6px solid var(--cei-negro);
@@ -370,8 +446,6 @@ body {
   text-align: center;
   font-weight: 800;
 }
-
-/* Foto circular perfecta del profesor */
 .homenaje-foto {
   display: flex;
   justify-content: center;
@@ -387,7 +461,6 @@ body {
   border: 3px solid var(--cei-negro);
   display: block;
 }
-
 .homenaje p {
   margin: 0 0 10px;
   font-size: .95em;
@@ -437,19 +510,13 @@ body {
   }
   .subtitulo-central { font-size: 1.3rem; }
   .homenaje { padding: 15px 18px; }
-
-  .homenaje-foto img {
-    width: 110px;
-    height: 110px;
-  }
-
+  .homenaje-foto img { width: 110px; height: 110px; }
   .btn-descarga {
     width: 100%;
     padding: .8rem 1rem;
   }
 }
 
-/* ===== PREFERENCIAS DE MOVIMIENTO ===== */
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

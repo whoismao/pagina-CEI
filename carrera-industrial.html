@@ -67,7 +67,7 @@
         <div class="semestre-card">
           <h3>Semestre IV</h3>
           <div class="materias-lista">
-            <a href="materias/electricidad-y-magnetismo.html" class="btn-materia">Electricidad y Magnetismo</a>
+            <a href="materias/electricidad-magnetismo.html" class="btn-materia">Electricidad y Magnetismo</a>
             <a href="materias/probabilidades-e-inferencias.html" class="btn-materia">Probabilidades e Inferencias Paramétricas</a>
             <a href="materias/termodinamica.html" class="btn-materia">Termodinámica</a>
             <a href="materias/mecanica-de-fluidos.html" class="btn-materia">Mecánica de Fluidos</a>
@@ -100,7 +100,11 @@
 
     <aside class="panel-derecho" aria-label="Calendario">
       <div class="calendario-contenedor">
-        <div class="calendario-header"><span id="mes-año"></span></div>
+        <div class="calendario-header">
+          <button type="button" class="calendario-nav-btn" id="btn-prev" aria-label="Mes anterior">&lt;</button>
+          <span id="mes-año"></span>
+          <button type="button" class="calendario-nav-btn" id="btn-next" aria-label="Mes siguiente">&gt;</button>
+        </div>
         <div class="dias-semana" aria-hidden="true">
           <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
         </div>

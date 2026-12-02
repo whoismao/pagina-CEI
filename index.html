@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="styles/styles.css">
   <script src="scripts/main.js" defer></script>
 </head>
-<body> <!-- AQUÍ ESTABA EL ERROR, FALTABA EL SIGNO > -->
+<body>
 
   <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
@@ -32,7 +32,7 @@
 
   <div class="layout-principal">
     <aside class="panel-izquierdo" aria-label="Enlaces de acceso rápido">
-      <a href="https://secretariaweb.ucab.edu.ve/PROD/twbkwbis.P_WWWLogin" target="_blank" rel="noopener noreferrer" class="btn-acceso">Secretaría en Línea</a>
+      <a href="https://secretariaenlinea.ucab.edu.ve" target="_blank" rel="noopener noreferrer" class="btn-acceso">Secretaría en Línea</a>
       <a href="https://zonau.ucab.edu.ve" target="_blank" rel="noopener noreferrer" class="btn-acceso">Zona U</a>
       <a href="https://cajavirtual.ucab.edu.ve" target="_blank" rel="noopener noreferrer" class="btn-acceso">Caja Virtual</a>
     </aside>
@@ -71,7 +71,9 @@
     <aside class="panel-derecho" aria-label="Calendario">
       <div class="calendario-contenedor">
         <div class="calendario-header">
+          <button type="button" class="calendario-nav-btn" id="btn-prev" aria-label="Mes anterior">&lt;</button>
           <span id="mes-año"></span>
+          <button type="button" class="calendario-nav-btn" id="btn-next" aria-label="Mes siguiente">&gt;</button>
         </div>
         <div class="dias-semana" aria-hidden="true">
           <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
